@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Dumpster Site Builders logo">
+<rect width="40" height="40" rx="9" fill="#ff6a13"/>
+<path d="M8 17h24l-2.5 13.5a2 2 0 0 1-2 1.5h-15a2 2 0 0 1-2-1.5z" fill="#101418"/>
+<path d="M10 17l3-6h14l3 6" fill="none" stroke="#101418" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M14.5 23.5l3.5 3.5 7-7" fill="none" stroke="#ff6a13" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

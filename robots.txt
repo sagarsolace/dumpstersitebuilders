@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dumpstersitebuilders.com/sitemap.xml
