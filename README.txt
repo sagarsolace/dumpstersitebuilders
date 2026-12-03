@@ -1,5 +1,7 @@
 DUMPSTER SITE BUILDERS — dumpstersitebuilders.com
-Static website: plain HTML + CSS + a small JS file. No build step needed.
+Static website: plain HTML + CSS + a small JS file. No framework or third-party
+build dependencies are required. Run `npm run build` to copy the deployable site
+into `dist`.
 
 PAGES (16)
   index.html                      Home
@@ -39,8 +41,15 @@ FORMS
   The first time a form is submitted, FormSubmit emails that address a one-time activation link.
   Click it, and every form after that is delivered. After sending, visitors land on thank-you.html.
 
+DEPLOY ON HOSTINGER
+  1. Connect the GitHub repository as a Web App.
+  2. Use `npm install` as the install command and `npm run build` as the build command.
+  3. Set the output directory to `dist` and use Node.js 18 or newer.
+  4. Set up hello@dumpstersitebuilders.com with your email provider before testing the forms.
+  5. Add the domain dumpstersitebuilders.com and follow Hostinger's DNS steps.
+
 DEPLOY ON VERCEL
   1. Create a new Vercel project and upload this folder (or push it to a GitHub repo and import it).
-  2. Framework preset: "Other". No build command. Output directory: the folder root.
+  2. Framework preset: "Other". Build command: `npm run build`. Output directory: `dist`.
   3. Add the domain dumpstersitebuilders.com in Project > Settings > Domains and follow the DNS steps.
   4. Set up hello@dumpstersitebuilders.com with your email provider before testing the forms.
