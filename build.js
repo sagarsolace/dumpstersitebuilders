@@ -5,7 +5,7 @@ const { execFileSync } = require("node:child_process");
 const root = __dirname;
 const output = path.join(root, "dist");
 const SITE = "https://dumpstersitebuilders.com/";
-const GA_MEASUREMENT_ID = process.env.GA_MEASUREMENT_ID;
+const GTM_CONTAINER_ID = process.env.GTM_CONTAINER_ID || "GTM-KJH2K22G";
 
 // Last-modified date (YYYY-MM-DD): last git commit that touched the file,
 // falling back to the file's modified time when git history is unavailable.
@@ -20,15 +20,18 @@ async function lastmod(file) {
   return (await fs.stat(path.join(root, file))).mtime.toISOString().slice(0, 10);
 }
 
-// Adds Google Analytics only to the deployable output, and only when a valid
-// GA4 Measurement ID is supplied as a build-time environment variable.
-function addGoogleAnalytics(html) {
-  if (!GA_MEASUREMENT_ID) return html;
-  if (!/^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID)) {
-    throw new Error("GA_MEASUREMENT_ID must be a valid GA4 ID, e.g. G-XXXXXXXXXX");
+// Adds the Google Tag Manager container to the deployable HTML pages.
+function addGoogleTagManager(html) {
+  if (!/^GTM-[A-Z0-9]+$/.test(GTM_CONTAINER_ID)) {
+    throw new Error("GTM_CONTAINER_ID must be a valid GTM container ID, e.g. GTM-XXXXXXXX");
   }
-  const analytics = `  <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"></script>\n  <script>\n    window.dataLayer = window.dataLayer || [];\n    function gtag(){dataLayer.push(arguments);}\n    gtag('js', new Date());\n    gtag('config', '${GA_MEASUREMENT_ID}');\n  </script>\n`;
-  return html.replace("</head>", `${analytics}</head>`);
+
+  const headSnippet = `  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\n    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n    })(window,document,'script','dataLayer','${GTM_CONTAINER_ID}');</script>\n`;
+  const bodySnippet = `  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_CONTAINER_ID}"\n    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n`;
+
+  return html
+    .replace("</head>", `${headSnippet}</head>`)
+    .replace(/<body([^>]*)>/i, `<body$1>\n${bodySnippet}`);
 }
 
 // Builds sitemap.xml from the HTML pages. Pages with a noindex robots tag
@@ -64,14 +67,14 @@ async function build() {
 
   for (const page of pages) {
     const source = await fs.readFile(path.join(root, page.name), "utf8");
-    await fs.writeFile(path.join(output, page.name), addGoogleAnalytics(source));
+    await fs.writeFile(path.join(output, page.name), addGoogleTagManager(source));
   }
 
   await fs.copyFile(path.join(root, "robots.txt"), path.join(output, "robots.txt"));
   await fs.writeFile(path.join(output, "sitemap.xml"), sitemap);
 
   await fs.cp(path.join(root, "assets"), path.join(output, "assets"), { recursive: true });
-  console.log(`Static site built in ${output}${GA_MEASUREMENT_ID ? " with Google Analytics" : " (Google Analytics disabled: GA_MEASUREMENT_ID is not set)"}`);
+  console.log(`Static site built in ${output} with Google Tag Manager (${GTM_CONTAINER_ID})`);
 }
 
 build().catch((error) => {
