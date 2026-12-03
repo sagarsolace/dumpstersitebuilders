@@ -5,7 +5,7 @@ const { execFileSync } = require("node:child_process");
 const root = __dirname;
 const output = path.join(root, "dist");
 const SITE = "https://dumpstersitebuilders.com/";
-const GTM_CONTAINER_ID = process.env.GTM_CONTAINER_ID || "GTM-KJH2K22G";
+const GTM_CONTAINER_ID = process.env.GTM_CONTAINER_ID || "GTM-KQ2FWJ35";
 
 // Last-modified date (YYYY-MM-DD): last git commit that touched the file,
 // falling back to the file's modified time when git history is unavailable.
