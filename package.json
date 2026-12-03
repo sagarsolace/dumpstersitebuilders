@@ -6,6 +6,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "node build.js"
+    "build": "node build.js",
+    "sitemap": "node build.js --sitemap-only"
   }
 }
