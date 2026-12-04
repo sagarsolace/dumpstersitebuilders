@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Match client requests only so directory-index resolution still serves the homepage.
+RewriteCond %{THE_REQUEST} \s/+index\.html[?\s]
+RewriteRule ^index\.html$ https://dumpstersitebuilders.com/ [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^www\.dumpstersitebuilders\.com$ [NC]
+RewriteRule ^ https://dumpstersitebuilders.com%{REQUEST_URI} [R=301,L]
+
+ErrorDocument 404 /404.html

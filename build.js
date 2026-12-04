@@ -70,9 +70,12 @@ async function build() {
     await fs.writeFile(path.join(output, page.name), addGoogleTagManager(source));
   }
 
-  await fs.copyFile(path.join(root, "robots.txt"), path.join(output, "robots.txt"));
-  await fs.writeFile(path.join(output, "sitemap.xml"), sitemap);
+  // Copy deployment configuration and robots.txt
+await fs.copyFile(path.join(root, ".htaccess"), path.join(output, ".htaccess"));
+await fs.copyFile(path.join(root, "robots.txt"), path.join(output, "robots.txt"));
 
+// Write the dynamically generated sitemap
+await fs.writeFile(path.join(output, "sitemap.xml"), sitemap);
   await fs.cp(path.join(root, "assets"), path.join(output, "assets"), { recursive: true });
   console.log(`Static site built in ${output} with Google Tag Manager (${GTM_CONTAINER_ID})`);
 }
