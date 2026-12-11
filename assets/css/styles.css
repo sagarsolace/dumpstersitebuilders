@@ -112,6 +112,19 @@ p{margin:0 0 1em}
 .package .badge{align-self:flex-start;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
 .package .btn{margin-top:auto}
 .package ul{margin:8px 0 20px}
+.package-price{font-family:"Space Grotesk",sans-serif;font-size:28px;font-weight:700;line-height:1.2;margin:6px 0}
+.package-payment{font-size:14px;color:var(--muted);margin:0 0 8px}
+.software-card{text-align:left}
+.software-card .icon{font-family:"Space Grotesk",sans-serif;font-size:18px;font-weight:700;color:var(--orange-dark)}
+.software-card p{color:var(--muted);font-size:15px}
+.promise-box{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.promise-list{list-style:none;margin:20px 0 0;padding:0}
+.promise-list li{position:relative;padding:10px 0 10px 34px}
+.promise-list li::before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--orange-soft);color:var(--orange-dark);display:flex;align-items:center;justify-content:center;font-weight:800}
+.footer-trust{border-top:1px solid var(--ink-3);border-bottom:1px solid var(--ink-3);color:#fff;text-align:center;padding:16px 0;margin-bottom:32px;font-weight:700}
+.comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.comparison-grid img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.booking-badge{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700}
 
 /* FAQ */
 .faq details{border-top:1px solid var(--line);padding:20px 0}
@@ -182,6 +195,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #fdba74;border-color:v
   .footer-grid{grid-template-columns:1fr}
   .check-cols{columns:1}
   .hero{padding:52px 0 64px}
+  .comparison-grid{grid-template-columns:1fr}
 }
 .hero .pill,.page-hero .pill{background:var(--ink-2);border-color:var(--ink-3);color:#fff}
 .site-footer .footer-social {

@@ -37,7 +37,20 @@ function addGoogleTagManager(html) {
 // Builds sitemap.xml from the HTML pages. Pages with a noindex robots tag
 // (404, thank-you) are left out automatically.
 async function buildSitemap() {
-  const names = (await fs.readdir(root)).filter((n) => n.endsWith(".html")).sort();
+  async function findHtml(dir, relative = "") {
+    const names = [];
+    const entries = await fs.readdir(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.isDirectory()) {
+        if (entry.name === "dist" || entry.name === "node_modules" || entry.name === ".git") continue;
+        names.push(...await findHtml(path.join(dir, entry.name), path.posix.join(relative, entry.name)));
+      } else if (entry.isFile() && entry.name.endsWith(".html")) {
+        names.push(path.posix.join(relative, entry.name));
+      }
+    }
+    return names;
+  }
+  const names = (await findHtml(root)).sort();
   names.sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : 0));
   const urls = [];
   for (const name of names) {
@@ -77,6 +90,7 @@ await fs.copyFile(path.join(root, "robots.txt"), path.join(output, "robots.txt")
 // Write the dynamically generated sitemap
 await fs.writeFile(path.join(output, "sitemap.xml"), sitemap);
   await fs.cp(path.join(root, "assets"), path.join(output, "assets"), { recursive: true });
+  await fs.cp(path.join(root, "blog"), path.join(output, "blog"), { recursive: true });
   console.log(`Static site built in ${output} with Google Tag Manager (${GTM_CONTAINER_ID})`);
 }
 
