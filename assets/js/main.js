@@ -80,3 +80,57 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+function addSocialIcons() {
+  const footer = document.querySelector(".site-footer .footer-grid > div:first-child");
+
+  if (!footer || footer.querySelector(".footer-social")) return;
+
+  const socialLinks = [
+    {
+      name: "Reddit",
+      url: "https://www.reddit.com/user/DumpsterSiteBuilders/",
+      icon: "reddit"
+    },
+    {
+      name: "Facebook",
+      url: "https://www.facebook.com/people/DumpsterSite-Builders/pfbid07AZjLyEPG8cTGU1TaGKdFsZacXGEtwktFQW6VvZSF5GGCRFGBviAiiBv2e2wvWZSl/",
+      icon: "facebook"
+    },
+    {
+      name: "YouTube",
+      url: "https://www.youtube.com/@DumpsterSiteBuilders",
+      icon: "youtube"
+    },
+    {
+      name: "X",
+      url: "https://x.com/dumpsterbuilder",
+      icon: "x"
+    }
+  ];
+
+  const socialNav = document.createElement("nav");
+  socialNav.className = "footer-social";
+  socialNav.setAttribute("aria-label", "Social media");
+
+  socialNav.innerHTML = socialLinks.map(({ name, url, icon }) => `
+    <a href="${url}"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="${name}"
+       title="${name}">
+      <img
+        src="https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/${icon}.svg"
+        alt=""
+        width="20"
+        height="20">
+    </a>
+  `).join("");
+
+  footer.appendChild(socialNav);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", addSocialIcons);
+} else {
+  addSocialIcons();
+}
